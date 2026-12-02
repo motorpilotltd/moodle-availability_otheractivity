@@ -9,6 +9,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Tests carry PHPUnit attributes alongside their doc-comment tags, so
+  PHPUnit 11 (Moodle 5.x) no longer warns and PHPUnit 12 keeps the groups,
+  data providers and coverage; Moodle 4.5's PHPUnit 9.6 still reads the
+  doc-comments. Duplicating and deleting course modules in the tests
+  uses the Moodle 5.2+ format actions API where present, with the old
+  functions as the 4.5 fallback.
 - Moodle 5.3 added to the supported range (`$plugin->supported` now
   `[405, 503]`) and to the CI matrix, on PHP 8.4 against Postgres 17
   (5.3's minimum).
