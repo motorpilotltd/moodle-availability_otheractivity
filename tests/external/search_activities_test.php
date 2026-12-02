@@ -24,6 +24,8 @@ global $CFG;
 require_once($CFG->dirroot . '/webservice/tests/helpers.php');
 require_once($CFG->libdir . '/completionlib.php');
 
+#[\PHPUnit\Framework\Attributes\Group('availability_otheractivity')]
+#[\PHPUnit\Framework\Attributes\CoversClass(\availability_otheractivity\external\search_activities::class)]
 /**
  * Tests for the site-wide activity search external function.
  *

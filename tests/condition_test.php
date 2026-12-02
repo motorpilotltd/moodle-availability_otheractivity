@@ -28,6 +28,8 @@ require_once($CFG->dirroot . '/backup/util/includes/restore_includes.php');
 require_once($CFG->dirroot . '/course/lib.php');
 require_once($CFG->libdir . '/completionlib.php');
 
+#[\PHPUnit\Framework\Attributes\Group('availability_otheractivity')]
+#[\PHPUnit\Framework\Attributes\CoversClass(\availability_otheractivity\condition::class)]
 /**
  * Tests for the other activity availability condition.
  *
@@ -276,7 +278,7 @@ final class condition_test extends \advanced_testcase {
 
         // Duplicating the restricted page must keep the cross-course target
         // id untouched, even though the target is not part of the backup.
-        $newcm = duplicate_module($courseb, $pagecm);
+        $newcm = $this->duplicate_cm($courseb, $pagecm);
 
         $availability = json_decode($DB->get_field('course_modules', 'availability', ['id' => $newcm->id]));
         $this->assertEquals($targetcm->id, $availability->c[0]->cm);
@@ -376,7 +378,7 @@ final class condition_test extends \advanced_testcase {
             ])),
         ]);
 
-        course_delete_module($targetcm->id);
+        $this->delete_cm($targetcm->course, $targetcm->id);
 
         $newcourseid = $this->backup_and_restore($courseb->id, 'RSTOA3');
 
@@ -431,5 +433,35 @@ final class condition_test extends \advanced_testcase {
         $rc->destroy();
 
         return $newcourseid;
+    }
+
+    /**
+     * Duplicates a course module through the format actions API where it has
+     * one (Moodle 5.2+, which deprecated duplicate_module()).
+     *
+     * @param \stdClass $course
+     * @param \cm_info $cm
+     * @return \cm_info The new course module
+     */
+    private function duplicate_cm(\stdClass $course, \cm_info $cm): \cm_info {
+        if (method_exists(\core_courseformat\formatactions::cm($course->id), 'duplicate')) {
+            return \core_courseformat\formatactions::cm($course->id)->duplicate($cm->id);
+        }
+        return duplicate_module($course, $cm);
+    }
+
+    /**
+     * Deletes a course module through the format actions API where it has
+     * one (Moodle 5.2+, which deprecated course_delete_module()).
+     *
+     * @param int $courseid
+     * @param int $cmid
+     */
+    private function delete_cm(int $courseid, int $cmid): void {
+        if (method_exists(\core_courseformat\formatactions::cm($courseid), 'delete')) {
+            \core_courseformat\formatactions::cm($courseid)->delete($cmid);
+            return;
+        }
+        course_delete_module($cmid);
     }
 }
