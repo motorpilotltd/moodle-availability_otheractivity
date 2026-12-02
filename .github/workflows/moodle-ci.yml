@@ -65,6 +65,10 @@ jobs:
           - php: '8.4'
             moodle-branch: 'MOODLE_502_STABLE'
             database: 'pgsql'
+          - php: '8.4'
+            moodle-branch: 'MOODLE_503_STABLE'
+            database: 'pgsql'
+            pgsql-image: 'postgres:17'
 
     steps:
       - name: Check out repository code

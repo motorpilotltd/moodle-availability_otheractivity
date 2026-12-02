@@ -38,7 +38,7 @@ fails closed rather than pointing at an arbitrary activity.
 
 ## Requirements
 
-- Moodle 4.5 or later (tested against 4.5 to 5.2).
+- Moodle 4.5 or later (tested against 4.5 to 5.3).
 - Completion tracking enabled on the site and in the courses involved.
 
 ## Installation
