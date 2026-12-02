@@ -9,6 +9,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Moodle 5.3 added to the supported range (`$plugin->supported` now
+  `[405, 503]`) and to the CI matrix, on PHP 8.4 against Postgres 17
+  (5.3's minimum).
 - CI workflow now runs only for pushes to main (a tag push previously re-ran
   the whole matrix on an already-tested commit), actions/checkout is bumped
   to v5.1.0 (current node24 runtime), and Dependabot watches the pinned
